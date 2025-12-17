@@ -1,11 +1,9 @@
-# Music-form
-<!-- 1. Создайте файл index.html -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎄 Новогодняя форма</title>
+    <title>🎵 Музыка на корпоратив 2025</title>
     <style>
         * {
             margin: 0;
@@ -15,33 +13,72 @@
         }
         
         body {
-            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
             min-height: 100vh;
-            padding: 20px;
+            padding: 15px;
             display: flex;
             justify-content: center;
             align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Анимированные элементы */
+        .music-note {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.3;
+            user-select: none;
+            pointer-events: none;
+            animation: float 6s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
         }
         
         .container {
             width: 100%;
             max-width: 500px;
-            background: white;
+            background: rgba(255, 255, 255, 0.98);
             border-radius: 25px;
             overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-            animation: fadeIn 0.5s ease;
+            box-shadow: 
+                0 25px 60px rgba(231, 76, 60, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            animation: appear 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 10;
         }
         
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
         
         .header {
-            background: linear-gradient(45deg, #d31027, #ea384d);
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
             color: white;
-            padding: 30px 20px;
+            padding: 35px 25px;
             text-align: center;
             position: relative;
             overflow: hidden;
@@ -50,141 +87,391 @@
         .header::before {
             content: '';
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
-            opacity: 0.3;
-            animation: snowMove 20s linear infinite;
-        }
-        
-        @keyframes snowMove {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
         }
         
         .header h1 {
-            font-size: 28px;
+            font-size: 32px;
             margin-bottom: 10px;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.5px;
         }
         
-        .header p {
-            font-size: 16px;
-            opacity: 0.9;
+        .header .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            font-weight: 300;
+            letter-spacing: 1px;
         }
         
-        .form-container {
+        .header .party-emoji {
+            font-size: 28px;
+            margin-top: 15px;
+            display: block;
+            position: relative;
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .content {
             padding: 30px;
         }
         
-        .form-container h3 {
-            color: #333;
-            margin-bottom: 20px;
+        .info-box {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #e74c3c;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-box h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
             font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box p {
+            color: #34495e;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .info-box ul {
+            color: #34495e;
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+        
+        .info-box li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .info-box li:before {
+            content: '🎵';
+            position: absolute;
+            left: -25px;
+        }
+        
+        .deadline {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            border-radius: 15px;
+            padding: 20px;
             text-align: center;
+            margin-bottom: 25px;
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { border-color: #ffc107; }
+            50% { border-color: #e74c3c; }
+        }
+        
+        .deadline strong {
+            color: #e74c3c;
+            font-size: 18px;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            padding: 5px;
+            border: 2px solid #e9ecef;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
         }
         
         iframe {
             width: 100%;
-            height: 600px;
-            border: 2px solid #e0e0e0;
+            height: 650px;
+            border: none;
             border-radius: 15px;
+            display: block;
         }
         
-        .footer {
+        .loading {
             text-align: center;
             padding: 20px;
-            color: #666;
-            font-size: 14px;
-            border-top: 1px solid #eee;
+            color: #6c757d;
+            font-style: italic;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin: 10px 0;
         }
         
-        .decorations {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
+        .contact-info {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            border-radius: 0 0 23px 23px;
+            margin-top: 30px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+        
+        .contact-info strong {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .telegram-btn {
+            display: inline-block;
+            background: #0088cc;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
             margin-top: 15px;
-            font-size: 24px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.3);
         }
         
-        /* Телеграм WebApp адаптация */
+        .telegram-btn:hover {
+            background: #0077b5;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.4);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: center;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Адаптация для Telegram WebApp */
         @media (max-height: 700px) {
             iframe {
-                height: 450px;
+                height: 500px;
             }
             .header {
-                padding: 20px 15px;
+                padding: 25px 20px;
+            }
+            .content {
+                padding: 20px;
+            }
+        }
+        
+        /* Мобильная адаптация */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 26px;
+            }
+            .header .subtitle {
+                font-size: 16px;
+            }
+            .info-box {
+                padding: 20px;
             }
         }
     </style>
 </head>
 <body>
+    <!-- Плавающие музыкальные ноты -->
+    <div id="musicNotes"></div>
+    
     <div class="container">
         <div class="header">
-            <h1>🎄 Новогодний корпоратив 2025</h1>
-            <p>Кафедра - 24 декабря</p>
-            <div class="decorations">
-                <span>🎅</span>
-                <span>🎁</span>
-                <span>✨</span>
-                <span>🎶</span>
-                <span>🍰</span>
+            <h1>🎵 МУЗЫКА НА КОРПОРАТИВ</h1>
+            <div class="subtitle">24 декабря • 17:00 • 4 аудитория</div>
+            <div class="party-emoji">🎄✨🎶🎁🍰</div>
+        </div>
+        
+        <div class="content">
+            <div class="logo">Плейлист 2025</div>
+            
+            <div class="info-box">
+                <h3>🎯 Что нужно сделать?</h3>
+                <p>Предложите 3 трека, которые <strong>обязательно</strong> должны звучать на нашем празднике!</p>
+                
+                <h3>📝 Как заполнять:</h3>
+                <ul>
+                    <li>Формат: "Исполнитель - Название песни"</li>
+                    <li>Можно указать жанр в скобках</li>
+                    <li>Пишите разборчиво и точно</li>
+                </ul>
+                
+                <h3>🎭 Какая музыка нужна?</h3>
+                <ul>
+                    <li>Танцевальные хиты</li>
+                    <li>Ретро для ностальгии</li>
+                    <li>Фоновая музыка для общения</li>
+                    <li>Новогодние песни</li>
+                </ul>
+            </div>
+            
+            <div class="deadline">
+                ⏰ <strong>Дедлайн:</strong> до 22 декабря включительно!
+            </div>
+            
+            <div class="form-container">
+                <div class="loading">⏳ Загрузка формы... Пожалуйста, подождите</div>
+                <iframe 
+                    src="https://forms.yandex.ru/u/694293e11f1eb5002014d35b/" 
+                    frameborder="0" 
+                    allowfullscreen
+                    onload="document.querySelector('.loading').style.display='none';">
+                </iframe>
             </div>
         </div>
         
-        <div class="form-container">
-            <h3>📝 Заполните форму подготовки</h3>
-            <!-- ВСТАВЬТЕ ВАШУ ССЫЛКУ НА ЯНДЕКС ФОРМУ -->
-            <iframe 
-                src="https://forms.yandex.ru/u/ВАША_ССЫЛКА_НА_ФОРМУ/" 
-                frameborder="0" 
-                allowfullscreen>
-            </iframe>
-            
-            <p style="text-align: center; margin-top: 15px; color: #666; font-size: 14px;">
-                Форма загружена. Пожалуйста, подождите...
-            </p>
-        </div>
-        
-        <div class="footer">
-            <p>С ❤️ для коллег | Сроки: до 22 декабря</p>
-            <p>Техподдержка: @ваш_логин_в_тг</p>
+        <div class="contact-info">
+            <p>По всем вопросам обращайтесь:</p>
+            <p><strong>🎶 Музыка:</strong> Юлия Соколова</p>
+            <p><strong>📸 Фото:</strong> Кира Хилай</p>
+            <p><strong>🍰 Угощения:</strong> Организатор праздника</p>
+            <a href="https://t.me/" class="telegram-btn" target="_blank">Написать в Telegram</a>
         </div>
     </div>
 
     <script>
-        // Проверка, что открыто в Telegram WebApp
-        if (window.Telegram && Telegram.WebApp) {
-            // Расширяем на весь экран
-            Telegram.WebApp.expand();
+        // Создаем плавающие музыкальные ноты
+        const notes = ['♪', '♫', '♬', '🎵', '🎶', '🎼', '🎤', '🎧'];
+        const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c'];
+        
+        function createMusicNote() {
+            const note = document.createElement('div');
+            note.className = 'music-note';
+            note.textContent = notes[Math.floor(Math.random() * notes.length)];
+            note.style.left = Math.random() * 100 + 'vw';
+            note.style.color = colors[Math.floor(Math.random() * colors.length)];
+            note.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            note.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            note.style.animationDelay = Math.random() * 2 + 's';
             
-            // Меняем цвет шапки Telegram
-            Telegram.WebApp.setHeaderColor('#d31027');
-            Telegram.WebApp.setBackgroundColor('#f8f9fa');
+            document.getElementById('musicNotes').appendChild(note);
             
-            // Отслеживаем отправку формы
-            window.addEventListener('message', function(event) {
-                if (event.data && event.data.type === 'form_submitted') {
-                    // Закрываем WebApp после отправки
-                    setTimeout(() => {
-                        Telegram.WebApp.close();
-                    }, 2000);
+            // Удаляем ноту после анимации
+            setTimeout(() => {
+                if (note.parentNode) {
+                    note.parentNode.removeChild(note);
                 }
+            }, 10000);
+        }
+        
+        // Создаем ноты каждые 500ms
+        setInterval(createMusicNote, 500);
+        
+        // Создаем начальные ноты
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createMusicNote, i * 200);
+        }
+        
+        // Интеграция с Telegram WebApp
+        if (window.Telegram && Telegram.WebApp) {
+            document.addEventListener('DOMContentLoaded', function() {
+                // Расширяем на весь экран
+                Telegram.WebApp.expand();
+                
+                // Настраиваем цвета под новогоднюю тему
+                Telegram.WebApp.setHeaderColor('#e74c3c');
+                Telegram.WebApp.setBackgroundColor('#1a1a2e');
+                
+                // Меню бота
+                Telegram.WebApp.MainButton.setText('🎵 Форма заполнена!');
+                Telegram.WebApp.MainButton.hide();
+                
+                // Отслеживаем отправку формы
+                window.addEventListener('message', function(event) {
+                    if (event.data && event.data.type === 'form_submitted') {
+                        Telegram.WebApp.MainButton.show();
+                        Telegram.WebApp.MainButton.onClick(function() {
+                            Telegram.WebApp.close();
+                        });
+                    }
+                });
+                
+                // Отправляем данные в бота при успешной отправке
+                function checkFormSubmission() {
+                    try {
+                        const iframe = document.querySelector('iframe');
+                        if (iframe && iframe.contentWindow) {
+                            // Пытаемся определить, отправлена ли форма
+                            // Это зависит от структуры Яндекс Формы
+                            setTimeout(() => {
+                                const thankYouMsg = iframe.contentDocument?.body?.innerText;
+                                if (thankYouMsg && thankYouMsg.includes('спасибо') || 
+                                    thankYouMsg.includes('Спасибо') ||
+                                    thankYouMsg.includes('отправлено')) {
+                                    
+                                    // Отправляем данные в Telegram бота
+                                    if (Telegram.WebApp.sendData) {
+                                        Telegram.WebApp.sendData(JSON.stringify({
+                                            type: 'music_form_submitted',
+                                            timestamp: new Date().toISOString()
+                                        }));
+                                    }
+                                    
+                                    // Показываем кнопку закрытия
+                                    Telegram.WebApp.MainButton.show();
+                                }
+                            }, 1000);
+                        }
+                    } catch (e) {
+                        // Игнорируем ошибки кросс-доменной политики
+                    }
+                }
+                
+                // Проверяем каждые 2 секунды
+                setInterval(checkFormSubmission, 2000);
             });
         }
         
-        // Анимация загрузки
-        window.onload = function() {
-            const iframe = document.querySelector('iframe');
+        // Анимация загрузки формы
+        const iframe = document.querySelector('iframe');
+        if (iframe) {
             iframe.onload = function() {
-                document.querySelector('.form-container p').textContent = 'Форма готова к заполнению!';
+                const loadingElement = document.querySelector('.loading');
+                if (loadingElement) {
+                    loadingElement.innerHTML = '✅ Форма готова! Заполняйте 👇';
+                    loadingElement.style.color = '#2ecc71';
+                    loadingElement.style.fontWeight = 'bold';
+                    
+                    // Через 3 секунды скрываем сообщение
+                    setTimeout(() => {
+                        loadingElement.style.opacity = '0';
+                        loadingElement.style.transition = 'opacity 0.5s';
+                        setTimeout(() => {
+                            loadingElement.style.display = 'none';
+                        }, 500);
+                    }, 3000);
+                }
             };
-        };
+        }
     </script>
 </body>
 </html>
